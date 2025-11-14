@@ -1,0 +1,17 @@
+vrs:
+  asterisk:
+    enable: false
+  listener:
+    mode: default
+
+spring:
+  liquibase:
+    enabled: true
+    changelog: db/changelog-master.xml
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:h2:mem:TEST;MODE=MSSQLServer;INIT=CREATE SCHEMA IF NOT EXISTS DBO\;SET SCHEMA DBO
+    hikari:
+      driver-class-name: org.h2.Driver
+      username: username
+      password: password

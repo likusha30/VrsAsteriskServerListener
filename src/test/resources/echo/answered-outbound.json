@@ -1,0 +1,170 @@
+[
+  {
+    "timestamp": "2025-09-08T04:11:01.924140871Z",
+    "payload": {
+      "type": "NewChannelEventWrapper",
+      "priority": 1,
+      "channelState": 4,
+      "channelStateDesc": "Ring",
+      "exten": "88888888888",
+      "callerIdNum": "301",
+      "callerIdName": "301",
+      "context": "DLPN_DialPlan301",
+      "privilege": "call,all",
+      "dateReceived": "2025-09-08T04:11:01.923+00:00",
+      "accountCode": "",
+      "channel": "PJSIP/301-00000308",
+      "uniqueId": "1757304661.869",
+      "language": "ru",
+      "linkedid": "1757304661.869",
+      "state": "Ring",
+      "callerId": "301"
+    }
+  },
+  {
+    "timestamp": "2025-09-08T04:11:02.019060433Z",
+    "payload": {
+      "type": "NewChannelEventWrapper",
+      "priority": 1,
+      "channelState": 0,
+      "channelStateDesc": "Down",
+      "exten": "s",
+      "context": "callin_trunk",
+      "privilege": "call,all",
+      "dateReceived": "2025-09-08T04:11:02.018+00:00",
+      "accountCode": "",
+      "channel": "PJSIP/trunk-endpoint-00000309",
+      "uniqueId": "1757304662.870",
+      "language": "ru",
+      "linkedid": "1757304661.869",
+      "state": "Down"
+    }
+  },
+  {
+    "timestamp": "2025-09-08T04:11:05.389303509Z",
+    "payload": {
+      "type": "NewStateEventWrapper",
+      "connectedLineNum": "78888888888",
+      "connectedLineName": "301",
+      "priority": 1,
+      "channelState": 6,
+      "channelStateDesc": "Up",
+      "exten": "88888888888",
+      "callerIdNum": "88888888888",
+      "context": "callin_trunk",
+      "privilege": "call,all",
+      "dateReceived": "2025-09-08T04:11:05.389+00:00",
+      "accountCode": "",
+      "channel": "PJSIP/trunk-endpoint-00000309",
+      "uniqueId": "1757304662.870",
+      "language": "ru",
+      "linkedId": "1757304661.869",
+      "state": "Up",
+      "callerId": "88888888888"
+    }
+  },
+  {
+    "timestamp": "2025-09-08T04:11:05.398115166Z",
+    "payload": {
+      "type": "NewStateEventWrapper",
+      "connectedLineNum": "88888888888",
+      "priority": 23,
+      "channelState": 6,
+      "channelStateDesc": "Up",
+      "exten": "1-dial",
+      "callerIdNum": "78888888888",
+      "callerIdName": "301",
+      "context": "macro-trunkdial-failover-0.3",
+      "privilege": "call,all",
+      "dateReceived": "2025-09-08T04:11:05.397+00:00",
+      "accountCode": "",
+      "channel": "PJSIP/301-00000308",
+      "uniqueId": "1757304661.869",
+      "language": "ru",
+      "linkedId": "1757304661.869",
+      "state": "Up",
+      "callerId": "78888888888"
+    }
+  },
+  {
+    "timestamp": "2025-09-08T04:11:11.350283165Z",
+    "payload": {
+      "type": "NewStateEventWrapper",
+      "connectedLineNum": "78888888888",
+      "connectedLineName": "301",
+      "priority": 1,
+      "channelState": 0,
+      "channelStateDesc": "Down",
+      "exten": "",
+      "callerIdNum": "88888888888",
+      "context": "callin_trunk",
+      "privilege": "call,all",
+      "dateReceived": "2025-09-08T04:11:11.349+00:00",
+      "accountCode": "",
+      "channel": "PJSIP/trunk-endpoint-00000309",
+      "uniqueId": "1757304662.870",
+      "language": "ru",
+      "linkedId": "1757304661.869",
+      "state": "Down",
+      "callerId": "88888888888"
+    }
+  },
+  {
+    "timestamp": "2025-09-08T04:11:11.350666249Z",
+    "payload": {
+      "type": "NewStateEventWrapper",
+      "connectedLineNum": "88888888888",
+      "priority": 2,
+      "channelState": 0,
+      "channelStateDesc": "Down",
+      "exten": "h",
+      "callerIdNum": "78888888888",
+      "callerIdName": "301",
+      "context": "DLPN_DialPlan301",
+      "privilege": "call,all",
+      "dateReceived": "2025-09-08T04:11:11.350+00:00",
+      "accountCode": "",
+      "channel": "PJSIP/301-00000308",
+      "uniqueId": "1757304661.869",
+      "language": "ru",
+      "linkedId": "1757304661.869",
+      "state": "Down",
+      "callerId": "78888888888"
+    }
+  },
+  {
+    "timestamp": "2025-09-08T04:11:11.356066598Z",
+    "payload": {
+      "type": "CdrEventWrapper",
+      "privilege": "cdr,all",
+      "dateReceived": "2025-09-08T04:11:11.355+00:00",
+      "accountCode": "",
+      "src": "301",
+      "destination": "88888888888",
+      "destinationContext": "DLPN_DialPlan301",
+      "callerId": "\"301\" <78888888888>",
+      "channel": "PJSIP/301-00000308",
+      "destinationChannel": "PJSIP/trunk-endpoint-00000309",
+      "lastApplication": "Dial",
+      "lastData": "PJSIP/88888888888@trunk-endpoint,,tTKkWwXxb(add_diversion,add_d",
+      "startTime": "2025-09-08 07:11:01",
+      "answerTime": "2025-09-08 07:11:05",
+      "endTime": "2025-09-08 07:11:11",
+      "duration": 9,
+      "billableSeconds": 5,
+      "disposition": "ANSWERED",
+      "amaFlags": "DOCUMENTATION",
+      "uniqueId": "1757304661.869",
+      "userField": "Outbound",
+      "recordfile": "20250908071105-1757304661.869-301-88888888888-Outbound.wav",
+      "dynamicProperties": {
+        "linkedid": "1757304661.869",
+        "dstchanurl": "88888888888@trunk-endpoint",
+        "srcchanurl": "sip:301@172.30.2.1:1067"
+      },
+      "startTimeAsDate": "2025-09-08T04:11:01.000+00:00",
+      "answerTimeAsDate": "2025-09-08T04:11:05.000+00:00",
+      "endTimeAsDate": "2025-09-08T04:11:11.000+00:00"
+    }
+  }
+]

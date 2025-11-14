@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="ASSIGNMENT_LOG_NAME">${APP_NAME}-assignment</Property>
+    </Properties>
+
+    <Appenders>
+        <RollingFile name="${ASSIGNMENT_LOG_NAME}"
+                fileName="${LOG_DIR}/${ASSIGNMENT_LOG_NAME}.log"
+                filePattern="${LOG_DIR}/${ASSIGNMENT_LOG_NAME}/${ASSIGNMENT_LOG_NAME}.log.${LOG_ARCHIVE_TIME_PATTERN}.%i.gz">
+            <JsonTemplateLayout eventTemplateUri="classpath:logging/log4j2/modules/assignment-logger/json-layout/main.json" maxStringLength="${JSON_MAX_STRING_LENGTH}" />
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true" maxRandomDelay="${LOG_RANDOM_DELAY_ROLL}" />
+                <SizeBasedTriggeringPolicy size="${LOG_MAXSIZE_ROLL}" />
+            </Policies>
+            <DefaultRolloverStrategy>
+                <Delete basePath="${LOG_DIR}/${ASSIGNMENT_LOG_NAME}" maxDepth="1">
+                    <IfAny>
+                        <IfAll>
+                            <IfFileName glob="${ASSIGNMENT_LOG_NAME}.*.gz"/>
+                            <IfLastModified age="${ARCHIVE_RETENTION}"/>
+                        </IfAll>
+                        <IfAll>
+                            <IfFileName glob="${ASSIGNMENT_LOG_NAME}.*.tmp"/>
+                            <IfLastModified age="1h"/>
+                        </IfAll>
+                    </IfAny>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Logger name="assignment-log" level="info" additivity="false">
+            <Appender-ref ref="${ASSIGNMENT_LOG_NAME}" />
+        </Logger>
+    </Loggers>
+</Configuration>

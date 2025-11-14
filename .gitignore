@@ -1,0 +1,3 @@
+/target/**
+/.idea/**
+/script/secret.properties

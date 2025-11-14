@@ -1,0 +1,18 @@
+[Unit]
+Description=Vrs ami listener
+After=syslog.target network.target
+
+[Service]
+User=vrs-admin
+WorkingDirectory=/var/www/vrs-listener/
+
+ExecStart=/var/www/vrs-listener/script/startup
+
+SuccessExitStatus=143
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

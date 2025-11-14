@@ -1,0 +1,50 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  config: classpath:logging/${environment:local}/logback.xml
+  path: ${log.dir:./}
+  file: vrs-telephone
+
+
+server:
+  servlet:
+    contextPath: /api
+
+spring:
+  output:
+    ansi:
+      enabled: ALWAYS
+  application:
+    name: vrs-asterisk-listener
+  liquibase:
+    enabled: false
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:sqlserver://${DbServer};database=${DbName};encrypt=false;currentSchema=dbo
+    username: ${DbUserName}
+    password: ${DbUserPassword}
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 10000
+
+vrs:
+  asterisk:
+    enable: true
+    server:
+      host: ${ASTERISK_SERVER}
+      credential:
+        user: ${ASTERISK_USER}
+        password: ${ASTERISK_PASSWORD}
+  listener:
+    mode: default
+    batch-size: 100
+    executor-pool-size: 10
